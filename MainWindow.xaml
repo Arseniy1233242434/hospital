@@ -13,6 +13,10 @@
                 <ColumnDefinition/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="460"></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
             <StackPanel Orientation="Vertical" Grid.Column="0">
                 <Border BorderBrush="Black" BorderThickness="1" >
                     <Grid x:Name="Registration">
@@ -200,7 +204,13 @@
                     </Grid>
                 </Border>
             </StackPanel>
-            
+            <StackPanel Orientation="Horizontal" Grid.Row="1" x:Name="Count">
+                <Label Content="Докторов:"></Label>
+                <Label Content="{Binding Path=ID, Mode=OneWay}"></Label>
+                <Label Content="Пациентов:"></Label>
+                <Label Content="{Binding Path=Password, Mode=OneWay}"></Label>
+            </StackPanel>
         </Grid>
+        
     </DockPanel>
 </Window>

@@ -27,14 +27,30 @@ namespace WpfApp2
         AuthorisationDoctor a =new AuthorisationDoctor();
         AuthorisationDoctor a1 = new AuthorisationDoctor();
         Patient Patient1 = new Patient();
-        Patient Patient2 = new Patient();
+        AuthorisationDoctor a2 = new AuthorisationDoctor();
         public MainWindow()
         {
             InitializeComponent();
+
+            if (!Directory.Exists("Doctor"))
+                Directory.CreateDirectory("Doctor");
+
+            if (!Directory.Exists("Patient"))
+                Directory.CreateDirectory("Patient");
+
+            UpdateCount();
+
+
             Registration.DataContext = Doctor;
             Authorisationn.DataContext = a;
             AddPatient.DataContext = Patient;
             Search.DataContext = a1;
+        }
+        public void UpdateCount()
+        {
+            a2.ID = Directory.GetFiles("Doctor").Length.ToString();
+            a2.Password = Directory.GetFiles("Patient").Length.ToString();
+            Count.DataContext = a2;
         }
         public class AuthorisationDoctor:INotifyPropertyChanged
         {
@@ -93,6 +109,7 @@ namespace WpfApp2
                     MessageBox.Show($"Регистрация завершена Ваш логин D_{count.ToString("D5")}");
                 }
             }
+            UpdateCount();
 
         }
 
@@ -139,8 +156,8 @@ namespace WpfApp2
                     string json = JsonSerializer.Serialize(Patient, options);
                     File.WriteAllText(fileName, json);
                     MessageBox.Show($"Пациент добавлен P_{count.ToString("D7")}");
-                    
-            
+            UpdateCount();
+
         }
 
         private void SearchPatient_Click(object sender, RoutedEventArgs e)
